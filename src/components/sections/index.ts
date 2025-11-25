@@ -1,0 +1,5 @@
+export { HeroSection } from './HeroSection'
+export { AboutPreview } from './AboutPreview'
+export { SkillsSection } from './SkillsSection'
+export { FeaturedProjects } from './FeaturedProjects'
+export { ContactCTA } from './ContactCTA'
