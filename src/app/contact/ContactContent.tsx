@@ -39,15 +39,22 @@ export function ContactContent() {
     setSubmitState('submitting')
 
     try {
-      // Simulate form submission (replace with actual API call)
-      await new Promise<void>((resolve) => {
-        setTimeout(() => {
-          // Simulate success (replace with actual API call in production)
-          resolve()
-        }, 1000)
+      // Submit form to internal API route
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          message: formState.message,
+        }),
       })
 
-      // throw new Error;
+      if (!response.ok) {
+        throw new Error('Failed to submit form')
+      }
 
       // Show success animation
       setSubmitState('success')
@@ -57,7 +64,8 @@ export function ContactContent() {
       setTimeout(() => {
         setSubmitState('submitted')
       }, 1500)
-    } catch {
+    } catch (error) {
+      console.error('Form submission error:', error)
       // Show error state
       setSubmitState('error')
     }
